@@ -72,30 +72,90 @@ const replacements = {
   "澳门，中国": "澳门"
 };
 
-function replaceTextInNode(node) {
-  if (node.nodeType === Node.TEXT_NODE) {
-    for (const [oldText, newText] of Object.entries(replacements)) {
-      node.textContent = node.textContent.replace(new RegExp(oldText, 'gi'), newText);
+const DEFAULT_SETTINGS = { flagReplacement: true, nameReplacement: true };
+
+const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const replacementPattern = new RegExp(
+  Object.keys(replacements)
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRegExp)
+    .join('|'),
+  'gi'
+);
+const replacementsLowerCase = Object.fromEntries(
+  Object.entries(replacements).map(([oldText, newText]) => [oldText.toLowerCase(), newText])
+);
+
+// Text nodes we changed, so Name replacement can be switched off again
+const originalTexts = new WeakMap();
+let nameReplacementOn = false;
+
+function replaceNamesInNode(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let node = root.nodeType === Node.TEXT_NODE ? root : walker.nextNode(); node; node = walker.nextNode()) {
+    const text = node.textContent;
+    const replaced = text.replace(replacementPattern, match => replacementsLowerCase[match.toLowerCase()]);
+    if (replaced !== text) {
+      originalTexts.set(node, { original: text, replaced });
+      node.textContent = replaced;
     }
-  } else {
-    node.childNodes.forEach(child => replaceTextInNode(child));
   }
 }
 
-replaceTextInNode(document.body);
+function restoreNames() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const entry = originalTexts.get(node);
+    if (!entry) continue;
+    originalTexts.delete(node);
+    // Leave text the page rewrote after we replaced it
+    if (node.textContent === entry.replaced) {
+      node.textContent = entry.original;
+    }
+  }
+}
+
+function setNameReplacement(on) {
+  if (on === nameReplacementOn) return;
+  nameReplacementOn = on;
+  if (on) {
+    replaceNamesInNode(document.body);
+  } else {
+    restoreNames();
+  }
+}
+
+// styles.css replaces flags unless this attribute is set, so pages load without a flash of the old flag
+function setFlagReplacement(on) {
+  document.documentElement.toggleAttribute('data-return-tw-flags-off', !on);
+}
+
+function applySettings(settings) {
+  setFlagReplacement(settings.flagReplacement);
+  setNameReplacement(settings.nameReplacement);
+}
+
+chrome.storage.sync.get(DEFAULT_SETTINGS, applySettings);
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'sync') return;
+  if (changes.flagReplacement) setFlagReplacement(changes.flagReplacement.newValue ?? true);
+  if (changes.nameReplacement) setNameReplacement(changes.nameReplacement.newValue ?? true);
+});
 
 let lastUrl = window.location.href;
 setInterval(() => {
   if (window.location.href !== lastUrl) {
     lastUrl = window.location.href;
-    replaceTextInNode(document.body); // Re-run replacements on URL change
+    if (nameReplacementOn) replaceNamesInNode(document.body); // Re-run replacements on URL change
   }
 }, 500);
 
 const observer = new MutationObserver(mutations => {
+  if (!nameReplacementOn) return;
   mutations.forEach(mutation => {
     mutation.addedNodes.forEach(node => {
-        replaceTextInNode(node);
+      replaceNamesInNode(node);
     });
   });
 });
