@@ -1,12 +1,14 @@
-.fi-tw {
+/* Flag replacement is on unless content.js sets data-return-tw-flags-off */
+
+html:not([data-return-tw-flags-off]) .fi-tw {
   background-image: url(https://cdn.jsdelivr.net/npm/flag-icons@latest/flags/4x3/tw.svg) !important;
 }
 
 /* New site: flags are inline SVGs; match the Chinese Taipei one by its first path */
-svg:has(> g > path[d^="M 562.97143,216.93996"]) {
+html:not([data-return-tw-flags-off]) svg:has(> g > path[d^="M 562.97143,216.93996"]) {
   background: url(https://cdn.jsdelivr.net/npm/flag-icons@latest/flags/4x3/tw.svg) center / cover no-repeat !important;
 }
 
-svg:has(> g > path[d^="M 562.97143,216.93996"]) > * {
+html:not([data-return-tw-flags-off]) svg:has(> g > path[d^="M 562.97143,216.93996"]) > * {
   display: none !important;
 }

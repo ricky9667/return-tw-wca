@@ -7,6 +7,10 @@ A web extension that changes `Chinese Taipei` back to `Taiwan` on all WCA result
 - [Chrome Extension](https://chromewebstore.google.com/detail/return-taiwan-wca/bppnbbbpelfpljajoleaecdipgcccjdm)
 - [Firefox Add-on](https://addons.mozilla.org/en-US/firefox/addon/return-taiwan-wca/)
 
+## Settings
+
+Click the extension's toolbar icon to open the popup, where you can switch **Flag replacement** and **Name replacement** on or off. Changes apply to open WCA pages right away and sync across your browsers.
+
 ## How to develop or use locally
 
 ### Chrome Extension
