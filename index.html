@@ -377,6 +377,19 @@
       align-items: start;
     }
 
+    .section-media.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .section-media.three .shot img {
+      height: auto;
+    }
+
+    .section-media.single {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 340px;
+    }
+
     .shot {
       display: grid;
       gap: var(--space-2);
@@ -558,7 +571,8 @@
         width: 100%;
       }
 
-      .section-media {
+      .section-media,
+      .section-media.three {
         grid-template-columns: 1fr;
       }
 
@@ -654,19 +668,27 @@
             <div class="section-body">
               <p>
                 Return Taiwan WCA changes back the name for Taiwan, Hong Kong, and Macau, and changes the Chinese Taipei
-                flag back the Taiwan flag. The changes will be applied to WCA and WCA Live.
+                flag back to the Taiwan flag. The changes apply to the new WCA site, including WCA Live, and to the
+                classic site.
               </p>
               <p>
-                Click the extension icon to switch flag replacement or name replacement on or off at any time.
+                Click the extension icon to switch flag replacement or name replacement on or off at any time. Changes
+                apply to open WCA pages right away and sync across your browsers.
               </p>
-              <div class="section-media" aria-label="WCA and WCA Live screenshots">
+              <div class="section-media three" aria-label="New WCA site screenshots">
                 <figure class="shot">
-                  <img class="js-preview-image" src="assets/chrome-wca.png"
-                    alt="Chrome screenshot showing Taiwan restored on a WCA profile page" />
-                  <figcaption>WCA</figcaption>
+                  <img class="js-preview-image" src="assets/wca-profile.png"
+                    alt="Chrome screenshot showing the Taiwan flag and Taiwan as the region on a WCA profile page" />
+                  <figcaption>Profile</figcaption>
                 </figure>
                 <figure class="shot">
-                  <img class="js-preview-image" src="assets/chrome-wca-live.png" alt="Chrome screenshot showing Taiwan restored on WCA Live" />
+                  <img class="js-preview-image" src="assets/wca-rankings.png"
+                    alt="Chrome screenshot showing Taiwan and the Taiwan flag in the WCA rankings table" />
+                  <figcaption>Rankings</figcaption>
+                </figure>
+                <figure class="shot">
+                  <img class="js-preview-image" src="assets/wca-live.png"
+                    alt="Chrome screenshot showing Taiwan and the Taiwan flag in WCA Live round results" />
                   <figcaption>WCA Live</figcaption>
                 </figure>
               </div>
@@ -679,14 +701,10 @@
               <p>
                 The extension supports all Chromium browsers, Firefox add-on browsers, and Firefox Android.
               </p>
-              <div class="section-media" aria-label="Firefox desktop and Android screenshots">
-                <figure class="shot">
-                  <img class="js-preview-image" src="assets/firefox.png" alt="Firefox desktop screenshot showing the extension applied to WCA" />
-                  <figcaption>Firefox</figcaption>
-                </figure>
+              <div class="section-media single" aria-label="Firefox Android screenshot">
                 <figure class="shot">
                   <img class="js-preview-image" src="assets/firefox-android.png"
-                    alt="Firefox Android screenshot showing the extension applied on mobile" />
+                    alt="Firefox Android screenshot showing the Taiwan flag and Taiwan as the region on a WCA profile page" />
                   <figcaption>Firefox Android</figcaption>
                 </figure>
               </div>
